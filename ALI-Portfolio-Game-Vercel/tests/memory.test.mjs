@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {makeDeck,newMemory,flipCard,memoryComplete} from '../dist/src/memory.js';
+assert.deepEqual(makeDeck(()=>.5).sort(),['Heart','Heart','Star','Star','Sun','Sun']);
+let state=newMemory(['Sun','Heart','Sun','Star','Heart','Star']);
+state=flipCard(state,0);assert.deepEqual(state.open,[0]);
+state=flipCard(state,1);assert.equal(state.mistake,true);
+state=flipCard(state,2);assert.deepEqual(state.open,[2]);
+state=flipCard(state,0);assert.deepEqual(state.matched,[2,0]);assert.equal(state.mistake,false);
+state=flipCard(state,1);state=flipCard(state,4);
+state=flipCard(state,3);state=flipCard(state,5);assert.equal(memoryComplete(state),true);
+assert.equal(flipCard(state,0),state);
+console.log('Memory matching rules passed.');

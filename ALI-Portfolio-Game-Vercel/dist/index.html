@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121912">
+<meta name="description" content="Seven playable chapters of adventure, discovery and challenges.">
+<title>ALI — The Story So Far</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="game" aria-label="ALI: The Story So Far">
+  <div id="scene"></div><div id="vignette"></div>
+  <div id="loader" class="screen"><span class="load-dot"></span><p>Loading chapter…</p></div>
+  <section id="menu" class="screen" hidden>
+    <div class="menu-illustration" aria-hidden="true"></div>
+    <div class="menu-shade"></div>
+    <div class="menu-content">
+      <h1>ALI<span>.</span></h1>
+      <div class="subtitle">THE STORY SO FAR</div>
+      <div class="menu-buttons">
+        <button class="primary" id="start"><span class="play-icon">▶</span> New game</button>
+        <button class="secondary" id="portfolio-entry">Explore portfolio</button>
+        <button class="secondary" id="chapters">Chapter select</button>
+        <button class="secondary" id="howto">How to play</button>
+      </div>
+    </div>
+    <div class="location-stamp"><strong>Wayne State University</strong><span>Detroit, Michigan</span></div>
+  </section>
+  <section id="hud" hidden>
+    <header class="hud-header">
+      <div class="chapter-label"><span>CHAPTER 01</span><h2>Where It All Began</h2><p>Egypt · Hospital</p></div>
+      <div class="hud-actions"><button id="pause" title="Open phone (P or Esc)" aria-label="Open phone"><span class="mini-phone" aria-hidden="true"></span><span>Phone</span><kbd>P</kbd></button></div>
+    </header>
+    <aside class="mission-panel">
+      <div class="mission-kicker"><span class="mission-dot"></span> Mission <button id="journal-button" title="Open journal">Journal</button></div><h3>A Ticket to Tomorrow</h3>
+      <p id="objective-text">Collect the paperwork, supplies and instructions for your baby.</p>
+      <div id="timed-objectives"><div class="timer-line"><span aria-hidden="true">◷</span><strong id="timer">02:00</strong></div>
+      <div class="timer-track"><div id="timer-fill"></div></div>
+      </div><div id="hospital-objectives"><div class="list-heading"><span>CHECKLIST</span><span id="progress">0 / 3</span></div>
+      <ul id="checklist"></ul></div>
+      <div id="school-objectives" hidden>
+        <div class="list-heading"><span>TROUBLE</span><span id="strikes-text">0 / 3</span></div>
+        <div id="strikes-bar" class="strikes-bar"><i></i><i></i><i></i></div>
+        <div class="list-heading"><span>DETECTION</span><span id="suspicion-text">Clear</span></div>
+        <div class="suspicion-track"><div id="suspicion-fill"></div></div>
+        <div class="school-resource"><span>Paper balls</span><strong id="paper-count">3</strong></div>
+        <div class="school-resource"><span>Checkpoint</span><strong id="checkpoint-label">Not reached</strong></div>
+      </div>
+      <div id="court-objectives" hidden>
+        <div class="court-stats"><div><span>BUCKETS</span><strong id="court-score">0</strong></div><div><span>SHOTS</span><strong id="court-attempts">0/5</strong></div></div>
+        <div class="list-heading"><span>TARGET</span><span>3 / 5</span></div>
+        <div id="court-dots" class="court-dots"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="school-resource"><span>Best score</span><strong id="court-best">0 / 5</strong></div>
+      </div>
+      <div id="ward-objectives" hidden>
+        <div class="list-heading"><span>KIND ACTS</span><span id="ward-progress">0 / 3</span></div>
+        <ul id="ward-checklist" class="ward-checklist"></ul>
+        <div class="list-heading ward-heading"><span>TO SHARE</span></div>
+        <div class="school-resource"><span>Teddy bear</span><strong id="ward-teddy">Find it</strong></div>
+        <div class="school-resource"><span>Drawing</span><strong id="ward-drawing">Find it</strong></div>
+      </div>
+      <div id="campus-objectives" hidden>
+        <div class="list-heading"><span>ACADEMIC CHALLENGE</span><span id="quiz-progress">0 / 5</span></div>
+        <div class="school-resource"><span>Correct answers</span><strong id="quiz-score">0</strong></div>
+        <div class="school-resource"><span>Passing score</span><strong>4 / 5</strong></div>
+        <div class="list-heading campus-heading"><span>CAMPUS EXPLORATION</span><span id="campus-progress">0 / 2</span></div>
+        <ul id="campus-checklist" class="ward-checklist"></ul>
+      </div>
+      <div id="detroit-objectives" hidden>
+        <div class="list-heading"><span>RESIDENTS HEARD</span><span id="resident-progress">0 / 4</span></div>
+        <ul id="resident-checklist" class="ward-checklist"></ul>
+        <div class="list-heading"><span>COMMUNITY PLAN</span></div>
+        <div class="school-resource"><span>City Hall</span><strong id="office-status">Listen first</strong></div>
+      </div>
+      <div id="home-objectives" hidden>
+        <div class="list-heading"><span>DISCOVERIES</span><span id="home-progress">0 / 10</span></div>
+        <div class="timer-track"><div id="home-discovery-fill"></div></div>
+        <button id="portfolio-index" class="home-index-button">Portfolio index</button><button id="wardrobe-button" class="home-index-button">Change outfit</button>
+      </div>
+    </aside>
+    <div id="shot-ui" hidden>
+       <div class="shot-title"><span id="shot-status">Time your release</span><span id="shot-percent">0%</span></div>
+       <div class="shot-track"><div class="shot-green"></div><div id="shot-needle"></div></div>
+       <div class="shot-bottom"><span>Release in the green zone</span><button id="shoot-button"><kbd>SPACE</kbd> Shoot</button></div>
+    </div>
+    <div id="minimap"><canvas id="map" width="170" height="170" aria-label="Map of hospital room"></canvas><div id="map-label">HOSPITAL ROOM</div></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="prompt" hidden><kbd>E</kbd><span id="prompt-text"></span></div>
+    <button id="touchInteract" hidden>Interact</button><button id="touchPaper" hidden>Throw paper</button><button id="touchSkate" hidden>Ride skateboard</button>
+    <div class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><kbd>SHIFT</kbd> <span id="speed-control">Sprint</span></span><span id="jump-control"><kbd>SPACE</kbd> <span id="jump-label">Jump</span></span><span><kbd>ALT</kbd> Walk</span><span><kbd>DRAG</kbd> Look</span><span id="interaction-control"><kbd>E</kbd> Interact</span><span id="paper-control" hidden><kbd>Q</kbd> Distract</span><span><kbd>P</kbd> Phone</span></div>
+    <div id="touch-controls" hidden><div class="dpad"><button data-key="KeyW" class="up">↑</button><button data-key="KeyA" class="left">←</button><button data-key="KeyS" class="down">↓</button><button data-key="KeyD" class="right">→</button></div><div class="touch-actions"><button id="touchJump" aria-label="Jump">Jump</button><button id="turnLeft">↶</button><button id="turnRight">↷</button></div></div>
+  </section>
+  <div id="cinematic" hidden aria-live="polite"><div class="cinema-top"></div><div class="cinema-bottom"><div id="subtitle-speaker"></div><div id="subtitle-line"></div><button id="skip-raffle">Skip scene</button></div></div>
+  <div id="phone-overlay" hidden role="dialog" aria-modal="true" aria-label="Ali’s phone">
+    <button id="phone-dismiss" aria-label="Close phone"></button>
+    <div class="phone-device"><div class="phone-screen">
+        <div class="phone-status"><span id="phone-clock">12:00</span><span class="phone-camera"></span><span class="phone-signal">▂▄▆ <i></i></span></div>
+        <div id="phone-content"></div>
+        <div class="phone-nav"><button id="phone-back" aria-label="Back to phone home">‹</button><button id="phone-home" aria-label="Phone home"><span></span></button><button id="phone-close" aria-label="Put phone away">×</button></div>
+    </div></div>
+  </div>
+  <div id="modal" class="screen modal" hidden role="dialog" aria-modal="true"><div class="modal-card" id="modal-card"></div></div>
+  <div id="error" class="screen modal" hidden><div class="modal-card"><h2>Couldn't start the 3D game</h2><p>Try refreshing in a browser with WebGL enabled.</p><button class="primary" onclick="location.reload()">Reload</button></div></div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

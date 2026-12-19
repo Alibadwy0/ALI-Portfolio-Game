@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {needs,totalBudget,newBudget,remaining,funded,adjustAllocation,canSubmit,step} from '../dist/src/budget.js';
+const initial=newBudget();
+assert.equal(totalBudget,100000);assert.equal(remaining(initial),20000);assert.equal(funded(initial),2);assert.equal(canSubmit(initial),false);
+let a=adjustAllocation(initial,'food',step);a=adjustAllocation(a,'food',step);a=adjustAllocation(a,'housing',step);
+assert.equal(remaining(a),5000);assert.equal(funded(a),4);assert.equal(canSubmit(a),false);
+const b=adjustAllocation(a,'parks',step);assert.equal(canSubmit(b),true);assert.equal(remaining(b),0);
+assert.equal(adjustAllocation(b,'food',step),b);
+const c=adjustAllocation(a,'youth',step);assert.equal(canSubmit(c),true);assert.notDeepEqual(c,b);
+assert.equal(canSubmit(adjustAllocation(c,'food',-step)),false);
+assert.equal(adjustAllocation(c,'unknown',step),c);assert.equal(adjustAllocation(c,'food',123),c);
+let d=initial;for(let i=0;i<4;i++)d=adjustAllocation(d,'food',-step);assert.equal(d.food,0);assert.equal(adjustAllocation(d,'food',-step),d);assert.equal(initial.food,20000);
+assert.equal(needs.length,4);console.log('Community budget rules passed.');

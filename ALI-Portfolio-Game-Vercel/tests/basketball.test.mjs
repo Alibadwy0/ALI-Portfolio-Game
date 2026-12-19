@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {powerAt,evaluateShot,shotPoint,resultFor,PERIOD,GREEN_MIN,GREEN_MAX} from '../dist/src/basketball.js';
+assert.equal(powerAt(0),0);
+assert.ok(Math.abs(powerAt(PERIOD/2)-1)<1e-10);
+assert.equal(powerAt(PERIOD),0);
+assert.equal(evaluateShot(GREEN_MIN),'made');
+assert.equal(evaluateShot(GREEN_MAX),'made');
+assert.equal(evaluateShot(.5),'short');
+assert.equal(evaluateShot(.9),'long');
+assert.deepEqual(shotPoint([0,1,0],[0,3,-7],2,0),[0,1,0]);
+assert.deepEqual(shotPoint([0,1,0],[0,3,-7],2,1),[0,3,-7]);
+assert.deepEqual(shotPoint([0,1,0],[0,3,-7],2,.5),[0,4,-3.5]);
+assert.equal(resultFor(3,4),'playing');
+assert.equal(resultFor(3,5),'won');
+assert.equal(resultFor(2,5),'retry');
+console.log('13 basketball rules passed');

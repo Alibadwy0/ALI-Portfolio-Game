@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { rayBox, rayLimit, canSee } from '../dist/src/stealth.js';
+const guard={x:0,z:0,dx:1,dz:0};
+const locker={x:2,z:0,w:1,d:2};
+assert.equal(rayBox(0,0,1,0,locker),1.5);
+assert.equal(rayBox(0,2,1,0,locker),Infinity);
+assert.equal(rayLimit(0,0,1,0,[locker],6),1.5);
+assert(canSee(guard,{x:4,z:0},[]));
+assert(!canSee(guard,{x:4,z:0},[locker]));
+assert(!canSee(guard,{x:-3,z:0},[]));
+assert(!canSee(guard,{x:4,z:4},[]));
+assert(!canSee(guard,{x:8,z:0},[]));
+assert(canSee(guard,{x:-.5,z:0},[]));
+console.log('9 stealth geometry and perception checks passed.');

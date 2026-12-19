@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {profile,projects,videos,spots,getSpot,validVisited,cloudClub,experience,service,training,technicalSkills} from '../dist/src/portfolio.js';
+import {professionalProfile,educationProfile,contactProfile,projectsProfile,downloadResume} from '../dist/src/portfolio-view.js';
+assert.equal(spots.length,10);
+assert.equal(new Set(spots.map(s=>s.id)).size,10);
+assert.equal(profile.linkedin,'https://www.linkedin.com/in/alibadawy05/');
+assert.equal(profile.github,'https://github.com/Alibadwy0');
+assert.match(profile.email,/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+assert.ok(projects.length>=4);assert.ok(videos.length>=2);
+assert.deepEqual([...validVisited(['phone','phone','invalid','computer'])],['phone','computer']);
+assert.equal(getSpot('board').label,'Skateboard');
+assert.equal(profile.resume,'./Ali_Badawy_Resume.pdf');
+assert.equal(readFileSync(new URL('../dist/Ali_Badawy_Resume.pdf',import.meta.url)).subarray(0,5).toString(),'%PDF-');
+assert.ok(!existsSync(new URL('../dist/ali-resume-draft.txt',import.meta.url)));
+assert.equal(cloudClub.organization,'WSU AWS Cloud Club');
+assert.equal(cloudClub.dates,'August 2023 – Present');assert.equal(cloudClub.activities.length,3);
+assert.equal(experience.length,4);assert.equal(service.length,3);assert.equal(training.length,4);assert.equal(technicalSkills.length,4);
+const professional=professionalProfile(),education=educationProfile(),contact=contactProfile();
+for(const p of [professional,education]){assert.ok(p.includes('Business Administration')&&p.includes('3.6 / 4.0')&&p.includes('May 2027'));assert.ok(p.includes(cloudClub.organization)&&p.includes(cloudClub.dates));assert.ok(cloudClub.activities.every(t=>p.includes(t)));}
+assert.ok(professional.includes('Mayoral Fellow')&&professional.includes('Marosa School')&&professional.includes('The Zillennial Advisors'));
+assert.ok(professional.includes('Download résumé (PDF)')&&contact.includes('mailto:'+profile.email));
+assert.ok(contact.includes(profile.github)&&contact.includes(profile.linkedin)&&projectsProfile().includes(profile.github));
+assert.ok(downloadResume().includes('download="Ali_Badawy_Resume.pdf"'));
+for(const p of [professional,education,contact])assert.doesNotMatch(p,/draft résumé/i);
+assert.match(readFileSync(new URL('../dist/src/phone.js',import.meta.url),'utf8'),/downloadResume\(\)/);
+console.log('Real résumé asset, cloud club, professional experience, profile links, training and discoveries verified.');

@@ -1,0 +1,10 @@
+{
+  "name": "ali-the-story-so-far",
+  "version": "0.18.0",
+  "private": true,
+  "type": "module",
+  "description": "ALI: The Story So Far — a standalone seven-chapter browser game",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
